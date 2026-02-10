@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="MyNewApp.Views.Shared.ErrorDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             MinWidth="300" MaxWidth="400">
+    <Border Padding="20" Background="White" CornerRadius="8">
+        <StackPanel>
+
+            <!-- Icon + Title -->
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,0,0,15">
+                <materialDesign:PackIcon Kind="AlertCircleOutline"
+                                         Width="60" Height="60"
+                                         Foreground="#e53935"
+                                         Margin="35,0,0,10"/>
+                <TextBlock Text="Validation Failed"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Foreground="#e53935"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Scrollable error text -->
+            <ScrollViewer MaxHeight="250" Margin="0,10,0,0">
+                <TextBlock Text="{Binding Message}"
+                           TextWrapping="Wrap"
+                           FontSize="15"
+                           Foreground="#333"/>
+            </ScrollViewer>
+
+            <!-- OK Button -->
+            <Button Content="OK"
+                    Width="100"
+                    Height="35"
+                    Margin="0,20,0,0"
+                    HorizontalAlignment="Right"
+                    Background="#e53935"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="Ok_Click"
+                    materialDesign:ButtonAssist.CornerRadius="5"/>
+        </StackPanel>
+    </Border>
+</UserControl>

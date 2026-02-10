@@ -1,0 +1,115 @@
+﻿<Window x:Class="MyNewApp.Views.Login.Enable2FAWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MyNewApp.Views.Login"
+        mc:Ignorable="d"
+        Title="Enable 2FA" Height="580" Width="400"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="White"
+        BorderBrush="Black"
+        BorderThickness="2"
+        Loaded="Window_Loaded">
+
+    <StackPanel Margin="20" VerticalAlignment="Top">
+
+        <!-- QR Scan Instruction -->
+        <TextBlock Text="Scan this QR code with your Authenticator App"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"/>
+
+        <Image x:Name="QrImage"
+               Width="250"
+               Height="250"
+               Margin="0,0,0,15"
+               HorizontalAlignment="Center"/>
+
+        <!-- OR Separator -->
+        <TextBlock Text="OR enter this setup key manually"
+                   FontWeight="Bold"
+                   Margin="0,10,0,5"
+                   HorizontalAlignment="Center"/>
+
+        <DockPanel Margin="0,0,0,15">
+            <TextBox x:Name="SecretTextBox"
+                     FontSize="14"
+                     FontWeight="ExtraBold"
+                     IsReadOnly="True"
+                     HorizontalAlignment="Center"
+                     Margin="0,0,5,0"/>
+        </DockPanel>
+
+        <!-- OTP Entry -->
+        <TextBlock Text="Enter the 6-digit code from the app:"
+                   Margin="0,0,0,5"/>
+        <StackPanel Grid.Row="1"
+             Orientation="Horizontal"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Center"
+             Margin="0,10">
+
+            <TextBox x:Name="Otp1" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+              Width="45" Height="60"
+              FontSize="20" FontWeight="Bold"
+              TextAlignment="Center"
+              PreviewTextInput="Otp_PreviewTextInput"
+              TextChanged="Otp_TextChanged"
+              PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+            <TextBox x:Name="Otp2" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+              Width="45" Height="60" Margin="6,0"
+              FontSize="20" FontWeight="Bold"
+              TextAlignment="Center"
+              PreviewTextInput="Otp_PreviewTextInput"
+              TextChanged="Otp_TextChanged"
+              PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+            <TextBox x:Name="Otp3" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+              Width="45" Height="60"
+              FontSize="20" FontWeight="Bold"
+              TextAlignment="Center"
+              PreviewTextInput="Otp_PreviewTextInput"
+              TextChanged="Otp_TextChanged"
+              PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+            <TextBox x:Name="Otp4" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+              Width="45" Height="60" Margin="6,0"
+              FontSize="20" FontWeight="Bold"
+              TextAlignment="Center"
+              PreviewTextInput="Otp_PreviewTextInput"
+              TextChanged="Otp_TextChanged"
+              PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+            <TextBox x:Name="Otp5" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+              Width="45" Height="60"
+              FontSize="20" FontWeight="Bold"
+              TextAlignment="Center"
+              PreviewTextInput="Otp_PreviewTextInput"
+              TextChanged="Otp_TextChanged"
+              PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+            <TextBox x:Name="Otp6" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+              Width="45" Height="60" Margin="6,0"
+              FontSize="20" FontWeight="Bold"
+              TextAlignment="Center"
+              PreviewTextInput="Otp_PreviewTextInput"
+              TextChanged="Otp_TextChanged"
+              PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+        </StackPanel>
+
+        <!-- Activate Button -->
+        <Button Content="Activate Two-Factor Authentication"
+                Height="40"
+                Margin="0,20,0,0"
+                Style="{StaticResource MaterialDesignFlatDarkBgButton}"
+                Click="Activate_Click"/>
+    </StackPanel>
+</Window>

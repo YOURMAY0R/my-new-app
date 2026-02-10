@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="MyNewApp.Controls.SearchableComboBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root">
+    <Grid>
+        <ComboBox x:Name="Combo"
+                  IsEditable="True"
+                  IsTextSearchEnabled="False"
+                  Text="{Binding SearchText, ElementName=root, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                  ItemsSource="{Binding FilteredItems, ElementName=root}"
+                  DisplayMemberPath="{Binding DisplayMemberPath, ElementName=root}"
+                  SelectedItem="{Binding SelectedItem, ElementName=root, Mode=TwoWay}" />
+    </Grid>
+</UserControl>

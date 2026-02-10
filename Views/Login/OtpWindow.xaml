@@ -1,0 +1,102 @@
+﻿<Window x:Class="MyNewApp.Views.Login.OtpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Two-Factor Authentication"
+        Width="400" Height="250"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="White"
+        AllowsTransparency="True"
+        BorderBrush="Black"
+        BorderThickness="2"
+        Loaded="Window_Loaded">
+
+    <Border CornerRadius="10" Background="White" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Enter the 6-digit OTP from your Google Authenticator App"
+                       FontWeight="Bold"
+                       FontSize="16"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="0,10">
+
+                <TextBox x:Name="Otp1" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Width="45" Height="60"
+                         FontSize="20" FontWeight="Bold"
+                         TextAlignment="Center"
+                         PreviewTextInput="Otp_PreviewTextInput"
+                         TextChanged="Otp_TextChanged"
+                         PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+                <TextBox x:Name="Otp2" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Width="45" Height="60" Margin="6,0"
+                         FontSize="20" FontWeight="Bold"
+                         TextAlignment="Center"
+                         PreviewTextInput="Otp_PreviewTextInput"
+                         TextChanged="Otp_TextChanged"
+                         PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+                <TextBox x:Name="Otp3" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Width="45" Height="60"
+                         FontSize="20" FontWeight="Bold"
+                         TextAlignment="Center"
+                         PreviewTextInput="Otp_PreviewTextInput"
+                         TextChanged="Otp_TextChanged"
+                         PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+                <TextBox x:Name="Otp4" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Width="45" Height="60" Margin="6,0"
+                         FontSize="20" FontWeight="Bold"
+                         TextAlignment="Center"
+                         PreviewTextInput="Otp_PreviewTextInput"
+                         TextChanged="Otp_TextChanged"
+                         PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+                <TextBox x:Name="Otp5" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Width="45" Height="60"
+                         FontSize="20" FontWeight="Bold"
+                         TextAlignment="Center"
+                         PreviewTextInput="Otp_PreviewTextInput"
+                         TextChanged="Otp_TextChanged"
+                         PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+                <TextBox x:Name="Otp6" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Width="45" Height="60" Margin="6,0"
+                         FontSize="20" FontWeight="Bold"
+                         TextAlignment="Center"
+                         PreviewTextInput="Otp_PreviewTextInput"
+                         TextChanged="Otp_TextChanged"
+                         PreviewKeyDown="Otp_PreviewKeyDown"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button Content="Verify"
+                        Width="100"
+                        Margin="5"
+                        Style="{StaticResource MaterialDesignFlatDarkBgButton}"
+                        Click="Verify_Click"/>
+                <Button Content="Cancel"
+                        Width="100"
+                        Margin="5"
+                        Style="{StaticResource MaterialDesignOutlinedSecondaryButton}"
+                        Click="Cancel_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

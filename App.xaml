@@ -1,0 +1,48 @@
+﻿<Application x:Class="MyNewApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             ShutdownMode="OnLastWindowClose">
+    <Application.Resources>
+    
+        <ResourceDictionary>
+            <!-- ✅ Merged Dictionaries go here -->
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light"
+                                             PrimaryColor="Blue"
+                                             SecondaryColor="DeepOrange" />
+
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ScrollBar.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            
+            <!-- ✅ Your custom colors and brushes must be declared outside MergedDictionaries -->
+            <!-- Base Colors -->
+            <Color x:Key="PrimaryColor">#2196F3</Color>
+            <Color x:Key="PrimaryDarkColor">#1976D2</Color>
+            <Color x:Key="PrimaryLightColor">#BBDEFB</Color>
+            <Color x:Key="SecondaryColor">#03A9F4</Color>
+            <Color x:Key="AccentColor">#00BCD4</Color>
+
+            <!-- SolidColorBrushes -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+            <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDarkColor}"/>
+            <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource PrimaryLightColor}"/>
+            <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+
+            <SolidColorBrush x:Key="StatusPendingBrush" Color="#FFA726"/>
+            <!-- Orange -->
+            <SolidColorBrush x:Key="StatusApprovedBrush" Color="#66BB6A"/>
+            <!-- Green -->
+            <SolidColorBrush x:Key="StatusDisapprovedBrush" Color="#EF5350"/>
+            <!-- Red -->
+            <SolidColorBrush x:Key="StatusWaitingBrush" Color="#BDBDBD"/>
+            <!-- Gray -->
+
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

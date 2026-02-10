@@ -1,0 +1,86 @@
+﻿<Window x:Class="MyNewApp.Views.Login.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Login"
+        Width="600" Height="350"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        AllowsTransparency="True">
+
+    <materialDesign:DialogHost Identifier="RootDialogHost">
+        <Border CornerRadius="10" Background="White" SnapsToDevicePixels="True">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Panel (Logo) -->
+                <Grid Background="{StaticResource PrimaryBrush}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Image Source="/Assets/ApplicationLogo.png"
+                           Width="200"
+                           Height="200"
+                           Stretch="Uniform"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Right Login Form -->
+                <Border Grid.Column="1" Background="White" Padding="40">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Input Area -->
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Good day! Please log in."
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryBrush}"
+                                   Margin="0,0,0,20"/>
+
+                            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                                 md:HintAssist.Hint="Username"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Margin="0,0,0,10" />
+
+                            <PasswordBox md:HintAssist.Hint="Password"
+                                     Style="{StaticResource MaterialDesignOutlinedRevealPasswordBox}"
+                                     Height="52"
+                                     Margin="0,0,0,20"
+                                     PasswordChanged="PasswordBox_PasswordChanged" />
+
+                            <Button Content="Login"
+                                Height="35"
+                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Background="{StaticResource PrimaryBrush}"
+                                Foreground="White"
+                                Command="{Binding LoginCommand}"
+                                HorizontalAlignment="Stretch" />
+                        </StackPanel>
+
+                        <!-- Version at Bottom Right -->
+                        <TextBlock Text="{Binding Version}"
+                               FontSize="10"
+                               Foreground="Gray"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom"
+                               Grid.Row="1"
+                               Margin="0,10,0,0"
+                               Cursor="Hand"
+                               MouseLeftButtonDown="VersionTextBlock_MouseLeftButtonDown" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </materialDesign:DialogHost>
+</Window>
